@@ -256,10 +256,10 @@
   realResize.push(()=>forceFrame=true);
   let HMAX=hero.offsetHeight-VH; realResize.push(()=>HMAX=hero.offsetHeight-VH);   // leerlo en cada fotograma forzaba recalcular estilos
   const verde=document.getElementById('verde');
-  const VERDE1=0.85;   // punto del scroll de la cabecera en el que el panel verde ya la cubre entera
+  const VENTAJA=0.5;   // el panel verde sube siempre esta fracción más rápido que la hierba (0.5: un 50 % más)
   // el panel empieza a subir justo cuando asoma por abajo el verde de debajo de la hierba (8px por encima de su borde).
-  // Sigue a la hierba (también cuando acelera al final) y le suma una subida extra que crece con el scroll: así nunca va
-  // más lento que ella y llega arriba en VERDE1
+  // Sigue a la hierba (también cuando acelera al final) y le suma una subida extra a ritmo fijo: así siempre va más
+  // rápido que ella, con la misma diferencia, hasta que cubre la escena
   const hierbaEl=document.querySelector('.hierba');
   let VERDE0=0, GB0=0; const medirVerde=()=>{ const s=+hierbaEl.dataset.speed; GB0=hierbaEl.offsetTop+hierbaEl.offsetHeight-8;
     VERDE0=Math.min(0.5,Math.max(0,(GB0-VH)/(s*VH*1.1))); };
@@ -290,8 +290,8 @@
       }
       title.style.transform=`translate3d(${-mx*20}px,${p*vh*.12}px,0)`;   // baja mientras las montañas suben
       { const borde=q=>GB0-subida(hierbaEl,q,max,vh);   // borde del verde de la hierba, en px desde arriba de la escena
-        const t=Math.min(1,Math.max(0,(p-VERDE0)/(VERDE1-VERDE0))), e=1-(1-t)*(1-t);   // ventaja que crece deprisa al principio y nunca se pierde
-        const top=p>=VERDE1?0:Math.min(vh,Math.max(0,borde(p)-e*borde(VERDE1)));
+        const extra=VENTAJA*(+hierbaEl.dataset.speed)*vh*1.1*Math.max(0,p-VERDE0);   // la mitad de lo que sube la hierba sin acelerar
+        const top=Math.min(vh,Math.max(0,borde(p)-extra));
         verde.style.transform=`translate3d(0,${(top-vh).toFixed(1)}px,0)`; }
       curP=p; renderCons(p);
       DIMK=ss(0.15,1,p)*0.75; setDim();   // el cielo se apaga poco a poco (solo de noche)
