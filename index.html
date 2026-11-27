@@ -256,7 +256,7 @@
   realResize.push(()=>forceFrame=true);
   let HMAX=hero.offsetHeight-VH; realResize.push(()=>HMAX=hero.offsetHeight-VH);   // leerlo en cada fotograma forzaba recalcular estilos
   const verde=document.getElementById('verde');
-  const VENTAJA=0.5;   // el panel verde sube siempre esta fracción más rápido que la hierba (0.5: un 50 % más)
+  const VENTAJA=0.35;   // el panel verde sube siempre esta fracción más rápido que la hierba (0.35: un 35 % más)
   // el panel empieza a subir justo cuando asoma por abajo el verde de debajo de la hierba (8px por encima de su borde).
   // Sigue a la hierba (también cuando acelera al final) y le suma una subida extra a ritmo fijo: así siempre va más
   // rápido que ella, con la misma diferencia, hasta que cubre la escena
@@ -290,7 +290,7 @@
       }
       title.style.transform=`translate3d(${-mx*20}px,${p*vh*.12}px,0)`;   // baja mientras las montañas suben
       { const borde=q=>GB0-subida(hierbaEl,q,max,vh);   // borde del verde de la hierba, en px desde arriba de la escena
-        const extra=VENTAJA*(+hierbaEl.dataset.speed)*vh*1.1*Math.max(0,p-VERDE0);   // la mitad de lo que sube la hierba sin acelerar
+        const extra=VENTAJA*(+hierbaEl.dataset.speed)*vh*1.1*Math.max(0,p-VERDE0);   // una fracción fija de lo que sube la hierba sin acelerar
         const top=Math.min(vh,Math.max(0,borde(p)-extra));
         verde.style.transform=`translate3d(0,${(top-vh).toFixed(1)}px,0)`; }
       curP=p; renderCons(p);
